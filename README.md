@@ -2,6 +2,82 @@
 
 Industrial IoT monitoring: simulated sensors → Flask ingestion API → Python ETL → MySQL → React and React Native.
 
+## System Architecture
+
+The diagram below shows the end-to-end SENTRIX architecture, from industrial telemetry and simulation through ingestion, processing, storage, user interfaces, observability, and infrastructure delivery.
+
+```mermaid
+flowchart TB
+    subgraph EDGE["Edge & Data Sources"]
+        SENSORS["Industrial sensors / machine telemetry<br/>Temperature • Vibration • Pressure • Humidity • Power • Speed"]
+        SIM["Python 3.12 sensor simulator<br/>simulator/simulate.py • demo_seed.py"]
+    end
+
+    subgraph BACKEND["Ingestion & Application Backend"]
+        API["Flask 3 REST API<br/>Python 3.12 • Gunicorn • Flask-CORS"]
+        AUTH["JWT authentication • Role-based access<br/>Admin / Engineer • PyJWT"]
+        ORM["SQLAlchemy ORM • SQL queries"]
+        METRICS["Metrics endpoint"]
+        API --- AUTH
+        API --- ORM
+        API --- METRICS
+    end
+
+    subgraph PIPELINE["Processing & Data Pipeline"]
+        ETL["Python ETL Worker<br/>Validation • Deduplication • Retries<br/>Quality report • ETL run log"]
+        SYNC["Warehouse Sync Worker"]
+    end
+
+    subgraph STORES["Data Stores"]
+        MYSQL[("MySQL 8.4<br/>Machines • Users • Readings • Alerts<br/>Maintenance • ETL runs")]
+        SQLITE[("SQLite<br/>Development / Test")]
+        MSSQL[("Microsoft SQL Server 2022<br/>Reporting warehouse")]
+    end
+
+    subgraph UX["User Experiences"]
+        WEB["Web Dashboard<br/>React 18 • TypeScript 5.5 • Vite 6<br/>Port 5173"]
+        MOBILE["Mobile App<br/>React Native • Expo SDK 58 • TypeScript"]
+        SUPERSET["Analytics & Reporting<br/>Apache Superset 4.1.1<br/>SENTRIX API • Port 8088"]
+    end
+
+    subgraph OBS["Observability & Alerting"]
+        VM["VictoriaMetrics<br/>Metrics storage • 8428"]
+        VMA["vmalert<br/>Rule evaluation"]
+        AM["Alertmanager<br/>Notification routing • 9093"]
+        GRAF["Grafana<br/>Dashboards • 3000"]
+        CAD["cAdvisor<br/>Container metrics"]
+        VM --> VMA --> AM
+        VM --> GRAF
+        CAD --> VM
+    end
+
+    subgraph DELIVERY["Infrastructure & Delivery"]
+        DOCKER["Docker • Docker Compose"]
+        TF["Terraform • Docker provider"]
+        GH["GitHub • GitHub Actions<br/>.github/workflows"]
+    end
+
+    SENSORS -->|"HTTP JSON telemetry"| API
+    SIM -->|"Simulated readings"| API
+    API -->|"Raw readings"| ETL
+    ETL -->|"Processed data"| MYSQL
+    ETL --> SYNC
+    SYNC --> MSSQL
+    API --> WEB
+    API --> MOBILE
+    MYSQL --> SUPERSET
+    MSSQL --> SUPERSET
+    API --> VM
+    DOCKER -.-> BACKEND
+    TF -.-> DOCKER
+    GH -.-> DELIVERY
+
+    classDef component fill:#fff,stroke:#111,color:#111,stroke-width:1.5px;
+    class SENSORS,SIM,API,AUTH,ORM,METRICS,ETL,SYNC,MYSQL,SQLITE,MSSQL,WEB,MOBILE,SUPERSET,VM,VMA,AM,GRAF,CAD,DOCKER,TF,GH component;
+```
+
+**Risk scoring note:** Failure risk is based on rules / logistic regression trained on synthetic data; it has not been validated on real machines.
+
 ## Screenshots
 Taken from a local run on SQLite with simulated data.
 
