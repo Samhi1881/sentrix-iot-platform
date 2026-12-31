@@ -1,0 +1,9 @@
+.env
+node_modules/
+dist/
+.expo/
+__pycache__/
+*.db
+backup-*.sql
+.terraform/
+*.tfstate*
