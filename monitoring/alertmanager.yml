@@ -1,5 +1,0 @@
-# Alerts show in the UI at http://localhost:9093. Add email or Slack receivers here.
-route:
-  receiver: local
-receivers:
-  - name: local
