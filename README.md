@@ -1,47 +1,72 @@
-# SENTRIX — Industrial IoT Monitoring & Predictive Analytics
+# SENTRIX
 
-SENTRIX is an industrial IoT monitoring platform that simulates machine telemetry, ingests readings through a Flask API, processes data with Python ETL, and presents operational insights through a React dashboard and a React Native mobile app.
+Industrial IoT monitoring and predictive maintenance platform: simulated sensors → Flask ingestion API → Python ETL → MySQL → React and React Native.
 
-## Stack
-
-- **Frontend:** React, TypeScript, Vite
-- **Mobile:** React Native, Expo
-- **Backend:** Python, Flask
-- **Data:** MySQL, MSSQL, Python ETL
-- **BI:** Apache Superset with a custom Flask endpoint
-- **DevOps:** Docker, Docker Compose, Bash, Terraform (local Docker provider), GitHub Actions
-- **Observability:** VictoriaMetrics, Grafana, Alertmanager
-
-## Features in the supplied project
-
-- Simulated industrial sensor readings and ingestion API
-- Machine, factory, user, alert and maintenance workflows
-- Python ETL, CSV import, quality reporting and retry handling
-- React dashboard and Expo mobile client
-- MySQL operational storage and MSSQL reporting-copy service
-- Superset dashboard export and custom machine-report endpoint
-- VictoriaMetrics scrape configuration, alert rules and Grafana dashboard provisioning
-- Docker Compose stack, automation scripts and CI workflow
+## Screenshots
+The screenshots in `docs/screenshots/` show the sign-in, dashboard, analytics, operations, database, Superset and Grafana views.
 
 ## Run locally
-
-1. Copy `.env.example` to `.env` and set the required values. Never commit the real `.env` file.
-2. Start the stack:
+1. Install Docker Desktop.
+2. Copy `.env.example` to `.env` and fill in every value. Use a JWT secret of at least 32 characters.
+3. Run:
 
    ```bash
    docker compose up --build
    ```
 
-3. Open the web dashboard at `http://localhost:5173`, the API at `http://localhost:5000`, Grafana at `http://localhost:3000`, Superset at `http://localhost:8088`, and Alertmanager at `http://localhost:9093`.
+| Service | Address |
+|---|---|
+| Web dashboard | http://localhost:5173 |
+| API | http://localhost:5000 |
+| Grafana | http://localhost:3000 |
+| Superset | http://localhost:8088 |
+| Alertmanager | http://localhost:9093 |
 
-See the project README and infrastructure scripts for demo-data, testing, mobile, and troubleshooting instructions.
+Use the admin email and password configured in your local `.env` file.
+
+## Demo data
+After the stack is running, seed demo readings:
+
+```bash
+INGEST_KEY=<your-key> python3 simulator/demo_seed.py
+```
+
+For a clean demo, stop the live simulator first:
+
+```bash
+docker compose stop simulator
+```
+
+## Mobile
+```bash
+cd mobile
+npm install
+EXPO_PUBLIC_API_URL=http://<your-computer-ip>:5000 npx expo start
+```
+
+Open the app in Expo Go on a phone connected to the same network. This local development setup uses HTTP.
+
+## Tests
+```bash
+pip install -r backend/requirements.txt pytest
+pytest backend/tests
+```
+
+## Included
+- Admin and engineer roles, maintenance tickets and factory analytics
+- Rule-based failure risk scoring and anomaly alerts
+- ETL run logs, quality reports, retry handling and CSV import
+- MSSQL reporting-copy service
+- Apache Superset dashboard export and custom machine-report endpoint
+- MySQL performance SQL examples
+- Docker Compose, Terraform and Bash automation scripts
+- VictoriaMetrics, vmalert, Alertmanager and Grafana provisioning
+- GitHub Actions CI for backend, web, mobile, Docker and integration checks
 
 ## Verification notes
+The supplied project notes report successful backend tests, web build, API/ETL/web against MySQL, Superset dashboard and custom endpoint, VictoriaMetrics/vmalert/Alertmanager checks, Terraform apply/destroy, and mobile type-check and Android JavaScript bundle.
 
-The supplied project documentation records successful checks for the backend tests, web build, API/ETL/web against MySQL, Superset dashboard/custom endpoint, VictoriaMetrics/vmalert/Alertmanager, Terraform workflow, and mobile type-check/bundle.
-
-It also explicitly lists items not yet verified, including the complete Docker Compose stack with published images, MSSQL reporting copy, some container metrics, real-device mobile/push behaviour, and a custom Superset chart plugin. Treat these as pending until independently tested.
+The following are explicitly not yet verified: full Docker Compose with published images and MySQL 8.4, MSSQL reporting copy, cAdvisor container metrics, external alert receivers, mobile on a physical device/emulator and push notifications, and a custom Superset chart plugin. The failure probability model is trained on synthetic data and is not validated on real machines.
 
 ## Security
-
-Use local-only development credentials in `.env`. Do not commit secrets, API keys, passwords, private datasets, or production credentials.
+Never commit the real `.env` file, passwords, tokens, or production credentials. Configure local values using `.env.example`.
