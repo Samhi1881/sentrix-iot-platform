@@ -1,0 +1,20 @@
+groups:
+  - name: sentrix
+    rules:
+      - alert: BackendDown
+        expr: up{job="sentrix-api"} == 0
+        for: 30s
+      - alert: EtlBacklog
+        expr: sentrix_etl_records{status="pending"} > 500
+        for: 1m
+      - alert: EtlRejections
+        expr: delta(sentrix_etl_records{status="failed"}[5m]) > 0
+      - alert: DatabaseDown
+        expr: sentrix_database_up == 0
+        for: 30s
+      - alert: HighCpu
+        expr: sum(rate(container_cpu_usage_seconds_total{image!=""}[2m])) by (name) > 0.9
+        for: 2m
+      - alert: SlowResponses
+        expr: rate(sentrix_http_request_seconds_total[2m]) / sum(rate(sentrix_http_requests_total[2m])) > 0.5
+        for: 2m
