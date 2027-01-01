@@ -4,7 +4,7 @@ Industrial IoT monitoring: simulated sensors → Flask ingestion API → Python 
 
 ## System Architecture
 
-![SENTRIX System Architecture](./docs/sentrix-architecture-v2.jpg)
+![SENTRIX System Architecture](docs/sentrix-architecture.svg)
 
 **Risk scoring note:** Failure risk is based on rules / logistic regression trained on synthetic data; it has not been validated on real machines.
 
