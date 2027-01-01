@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040">
+<defs>
+ <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#34495e"/></marker>
+ <style>
+ .bg{fill:#fff}.title{font:700 34px Arial;fill:#172b4d}.sub{font:18px Arial;fill:#526579}
+ .box{stroke:#40566f;stroke-width:2;rx:16;ry:16}.h{font:700 20px Arial;fill:#15283e}.t{font:16px Arial;fill:#26394d}
+ .edge{stroke:#34495e;stroke-width:3;fill:none;marker-end:url(#a)}
+ .group{fill:#f8fafc;stroke:#94a3b8;stroke-width:2;stroke-dasharray:9 7;rx:22}
+ .small{font:700 18px Arial;fill:#34495e}
+ </style>
+</defs>
+<rect class="bg" width="1400" height="1040"/>
+<text x="700" y="54" text-anchor="middle" class="title">SENTRIX — Industrial IoT Monitoring Platform</text>
+<text x="700" y="86" text-anchor="middle" class="sub">End-to-end sensor ingestion, processing, storage, analytics and operations</text>
+
+<rect class="group" x="55" y="120" width="1290" height="170"/>
+<text x="85" y="153" class="small">1. DATA SOURCES</text>
+<rect class="box" x="105" y="178" width="330" height="82" fill="#eaf3ff"/>
+<text x="270" y="211" text-anchor="middle" class="h">IoT Sensor Simulator</text><text x="270" y="237" text-anchor="middle" class="t">Machine telemetry • demo events</text>
+<rect class="box" x="535" y="178" width="330" height="82" fill="#eaf3ff"/>
+<text x="700" y="211" text-anchor="middle" class="h">Industrial Sensors</text><text x="700" y="237" text-anchor="middle" class="t">Temperature • vibration • status</text>
+<rect class="box" x="965" y="178" width="330" height="82" fill="#eaf3ff"/>
+<text x="1130" y="211" text-anchor="middle" class="h">CSV / Batch Import</text><text x="1130" y="237" text-anchor="middle" class="t">Historical and operational data</text>
+
+<rect class="group" x="55" y="325" width="1290" height="210"/>
+<text x="85" y="358" class="small">2. INGESTION &amp; PROCESSING — BACKEND</text>
+<rect class="box" x="105" y="390" width="330" height="105" fill="#e6f6f2"/>
+<text x="270" y="428" text-anchor="middle" class="h">Flask REST API</text><text x="270" y="455" text-anchor="middle" class="t">Authentication • ingestion</text><text x="270" y="478" text-anchor="middle" class="t">Validation • role-based access</text>
+<rect class="box" x="535" y="390" width="330" height="105" fill="#e6f6f2"/>
+<text x="700" y="428" text-anchor="middle" class="h">Python ETL Pipeline</text><text x="700" y="455" text-anchor="middle" class="t">Transform • quality checks</text><text x="700" y="478" text-anchor="middle" class="t">Retries • run logs</text>
+<rect class="box" x="965" y="390" width="330" height="105" fill="#e6f6f2"/>
+<text x="1130" y="428" text-anchor="middle" class="h">Analytics &amp; Risk Engine</text><text x="1130" y="455" text-anchor="middle" class="t">Rules / logistic regression</text><text x="1130" y="478" text-anchor="middle" class="t">Anomaly and failure-risk signals</text>
+
+<rect class="group" x="55" y="570" width="1290" height="160"/>
+<text x="85" y="603" class="small">3. DATA STORAGE &amp; REPORTING</text>
+<rect class="box" x="105" y="630" width="260" height="75" fill="#fff3df"/>
+<text x="235" y="660" text-anchor="middle" class="h">MySQL</text><text x="235" y="685" text-anchor="middle" class="t">Operational database</text>
+<rect class="box" x="430" y="630" width="260" height="75" fill="#fff3df"/>
+<text x="560" y="660" text-anchor="middle" class="h">MSSQL Warehouse</text><text x="560" y="685" text-anchor="middle" class="t">Reporting data copy</text>
+<rect class="box" x="755" y="630" width="260" height="75" fill="#fff3df"/>
+<text x="885" y="660" text-anchor="middle" class="h">Superset</text><text x="885" y="685" text-anchor="middle" class="t">BI dashboards • reports</text>
+<rect class="box" x="1080" y="630" width="215" height="75" fill="#fff3df"/>
+<text x="1187" y="660" text-anchor="middle" class="h">SQL Scripts</text><text x="1187" y="685" text-anchor="middle" class="t">Queries • tuning</text>
+
+<rect class="group" x="55" y="765" width="1290" height="155"/>
+<text x="85" y="798" class="small">4. USER APPLICATIONS</text>
+<rect class="box" x="180" y="825" width="440" height="70" fill="#eeeaff"/>
+<text x="400" y="854" text-anchor="middle" class="h">React Web Dashboard</text><text x="400" y="879" text-anchor="middle" class="t">Operations • machine views • analytics • tickets</text>
+<rect class="box" x="780" y="825" width="440" height="70" fill="#eeeaff"/>
+<text x="1000" y="854" text-anchor="middle" class="h">React Native Mobile App</text><text x="1000" y="879" text-anchor="middle" class="t">Mobile access • monitoring workflows</text>
+
+<rect class="box" x="55" y="950" width="1290" height="65" fill="#f1f5f9"/>
+<text x="700" y="978" text-anchor="middle" class="h">Docker Compose • Infrastructure &amp; Monitoring</text>
+<text x="700" y="1002" text-anchor="middle" class="t">Grafana • VictoriaMetrics • vmalert • Alertmanager • Terraform • Superset</text>
+
+<path class="edge" d="M270 260 V385"/><path class="edge" d="M700 260 V385"/><path class="edge" d="M1130 260 V385"/>
+<path class="edge" d="M435 442 H530"/><path class="edge" d="M865 442 H960"/>
+<path class="edge" d="M700 495 V565 H235 V625"/><path class="edge" d="M1130 495 V565 H560 V625"/>
+<path class="edge" d="M365 667 H425"/><path class="edge" d="M690 667 H750"/><path class="edge" d="M1015 667 H1075"/>
+<path class="edge" d="M235 705 V790 H400 V820"/><path class="edge" d="M885 705 V790 H1000 V820"/>
+<path class="edge" d="M400 895 V945"/><path class="edge" d="M1000 895 V945"/>
+</svg>
